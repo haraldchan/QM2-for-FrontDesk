@@ -24,7 +24,9 @@ class FedexSignInGen {
         }
 
         arrivalList := arrRead.filter(flight => Integer(flight.eta.replace(":", "")) >= Integer(frTime.replace(":", "")) && Integer(flight.eta.replace(":", "")) <= Integer(toTime.replace(":", "")))
-        onDayList := this.readSchedule(date).values()[1]
+
+        onDayListFound := this.readSchedule(date)
+        onDayList := onDayListFound || []
         nextDayList := this.readSchedule(FormatTime(DateAdd(date, 1, "Days"), "yyyyMMdd")).values()[1]
         scheduleList := onDayList.append(nextDayList)
 
