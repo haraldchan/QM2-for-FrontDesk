@@ -2,41 +2,42 @@
  * @param {Svaner} App 
  */
 RevenueReports(App) {
-    date := A_Now.yesterday().toFormat("yyyyMMdd")
-    fmtDate := FormatTime(date, "yyyy-MM-dd")
+    reportDescBuilder() {
+        date := A_Now.yesterday().toFormat("yyyyMMdd")
+        fmtDate := FormatTime(date, "yyyy-MM-dd")
 
-    reportDescriptors := [{
-        name: Format("RS05_HF_{}", FormatTime(A_Now, "yyyy-MM-dd")),
-        searchStr: "RS05",
-        saveFn: ReportMaster_Action.hisForSixMonths,
-        filetype: "XML"
-    }, {
-        name: "房型库存 " FormatTime(A_Now, "yyyy-MM-dd"),
-        searchStr: "detail_avail",
-        saveFn: ReportMaster_Action.detailedAvailability,
-        filetype: "XML"
-    }, {
-        name: "RS07 MKT " fmtDate,
-        searchStr: "RS07",
-        saveFn: ReportMaster_Action.marketStats,
-        args: ["MarketCode", date],
-        filetype: "XML"
-    }, {
-        name: "RS07 Source " fmtDate,
-        searchStr: "RS07",
-        saveFn: ReportMaster_Action.marketStats,
-        args: ["SourceCode", date],
-        filetype: "XML"
-    },
-    ]
+        return [
+            {
+                name: Format("RS05_HF_{}", FormatTime(A_Now, "yyyy-MM-dd")),
+                searchStr: "RS05",
+                saveFn: ReportMaster_Action.hisForSixMonths,
+                filetype: "XML"
+            }, {
+                name: "房型库存 " FormatTime(A_Now, "yyyy-MM-dd"),
+                searchStr: "detail_avail",
+                saveFn: ReportMaster_Action.detailedAvailability,
+                filetype: "XML"
+            }, {
+                name: "RS07 MKT " fmtDate,
+                searchStr: "RS07",
+                saveFn: ReportMaster_Action.marketStats,
+                args: ["MarketCode", date],
+                filetype: "XML"
+            }, {
+                name: "RS07 Source " fmtDate,
+                searchStr: "RS07",
+                saveFn: ReportMaster_Action.marketStats,
+                args: ["SourceCode", date],
+                filetype: "XML"
+            },
+        ]
+    }
 
-    mailer := CurlMailer(
-        CONFIG.read(["curl-mailer", "user"]),
-        CONFIG.read(["curl-mailer", "auth"]),
-        CONFIG.read(["curl-mailer", "url"])
-    )
+    reportDescriptors := reportDescBuilder()
 
     saveReports(*) {
+        reportDescriptors := reportDescBuilder()
+
         selectedReport := []
         selectedRows := App["rev-reports"].getCheckedRowNumbers()
         if (!selectedRows.Length) {
@@ -70,9 +71,15 @@ RevenueReports(App) {
             ; }
         }
 
+        mailer := CurlMailer(
+            CONFIG.read(["curl-mailer", "user"]),
+            CONFIG.read(["curl-mailer", "auth"]),
+            CONFIG.read(["curl-mailer", "url"])
+        )
+
         result := mailer.Send(
             "cpxt5234@agent.qq.com",
-            fmtDate "经营数据",
+            A_Now.toFormat("yyyy-MM-dd") "经营数据",
             "Please check the attachments.",
             [savedReports*],
             ["shinwu@whiteswanhotel.com"]
@@ -87,23 +94,25 @@ RevenueReports(App) {
     }
 
     render() {
-        StackBox(App, {
-            groupbox: {
-                title: "收益报表保存",
-                options: "Section w355 h430",
+        StackBox(App, 
+            {
+                groupbox: {
+                    title: "收益报表保存",
+                    options: "Section w355 h430",
+                },
+                font: { options: "s10.5 bold" }
             },
-            font: { options: "s10.5 bold" }
-        },
             () => [
                 App.AddText("xs10 yp+35 w330", "完成保存并发送后，请查看邮箱已发送中是否有 收益报表 邮件"),
-                App.AddListView({
-                    lvOptions: "vrev-reports Checked Grid NoSortHdr -ReadOnly -Multi @lv:label-tip xs10 y+15 w335 r4",
-                    itemOptions: "Check"
-                }, {
-                    keys: ["searchStr", "name"],
-                    titles: ["搜索字段", "报表名称"],
-                    widths: [120, 200]
-                },
+                App.AddListView(
+                    {
+                        lvOptions: "vrev-reports Checked Grid NoSortHdr -ReadOnly -Multi @lv:label-tip xs10 y+15 w335 r4",
+                        itemOptions: "Check"
+                    }, {
+                        keys: ["searchStr", "name"],
+                        titles: ["搜索字段", "报表名称"],
+                        widths: [120, 200]
+                    },
                     signal(reportDescriptors)
                 ),
                 App.AddButton("xs265 y+10 w80 h25", "开始保存").onClick(saveReports)
