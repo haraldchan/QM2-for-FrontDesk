@@ -216,6 +216,11 @@ class ReportMaster_Action {
             searchStr: "detail_avail",
             saveFn: this.detailedAvailability
         },
+        {
+            name: "FedEx 在住名单",
+            searchStr: "grpinhousebyroom",
+            saveFn: this.fedexInhouse
+        }
     ]
 
     static reportList := {
@@ -1445,5 +1450,40 @@ class ReportMaster_Action {
         ; select "non-deduct"
         Send("!n")
         utils.waitLoading(300)
+    }
+
+    static fedexInhouse() {
+        found := PmsImageFinder.find("opera-active-win.png")
+        if (!found) {
+            return
+        }
+
+        ; select block fedex
+        Click(found.outX + 358, found.outY + 146)
+        utils.waitLoading()
+        Send("{Text}%fedex")
+        Sleep(Random(100,500))
+        Send("!h")
+        utils.waitLoading()
+        Send("!a")
+        utils.waitLoading()
+        Send("!o")
+        utils.waitLoading()
+
+        ; select sort order: alphabetical
+        Click(found.outX + 358, found.outY + 316)
+        utils.waitLoading()
+        Send("!r")
+        utils.waitLoading()
+        Send("!o")
+        utils.waitLoading()
+        Click(found.outX + 358, found.outY + 316)
+        utils.waitLoading()
+        Send("!a")
+        utils.waitLoading()
+        Send("!o")
+        utils.waitLoading()
+
+        return Format("{} FEDEX IN HOUSE", FormatTime(A_Now, "yyyy-MM-dd"))
     }
 }
