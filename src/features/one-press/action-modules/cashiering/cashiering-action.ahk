@@ -37,6 +37,41 @@ class Cashiering_Action {
         Send(Format("{Text}{1}", form.password))
         Sleep(100)
         Send("{Enter}")
+        utils.waitLoading()
+    }
+
+    static postPayment(form) {
+        amount := InputBox("请输入金额")
+        if (amount.Result = "Cancel") {
+            return
+        }
+
+        supplement := InputBox("请输入单号（后四位即可）")
+        if (supplement.Result = "Cancel") {
+            return
+        }
+
+        this.openBilling(form)
+
+        Send("!y")
+        utils.waitLoading()
+        Send("{Text}" form.paymentType)
+        Sleep(100)
+        loop 2 {
+            Send("{Tab}")
+            utils.waitLoading()
+        }
+        Send("{Text}" amount.Value)
+        Sleep(100)
+        Send("{Tab}")
+        utils.waitLoading()
+        Send("{Text}" supplement.Value)
+        Sleep(100)
+
+        Send("!p")
+        utils.waitLoading()
+        Send("{Esc}")
+        utils.waitLoading()
     }
 
     static depositEntry(form) {
