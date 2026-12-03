@@ -2,14 +2,15 @@
  * @param {Svaner} App 
  */
 MiscReports(App) {
-    miscReports := Map(
+    miscReports := OrderedMap(
         "FO13 - Packages", (*) => MR_PackageSpecialOptions(App, { reportType: "packages", groupboxTitle: "FO13 - Packages" }),
         "WSHGZ - Specials", (*) => MR_PackageSpecialOptions(App, { reportType: "specials", groupboxTitle: "WSHGZ - Specials" }),
         "预抵消费券 - ArrivingCoupons", (*) => MR_Optionless(App),
         "当天夜退房间 - OnDayLateOut", (*) => MR_Optionless(App),
         "昨日住房国籍数量 - CountryByDate", (*) => MR_Optionless(App),
-        "Market Segment - MarketStats", (*) => MR_MarketSegmentOptions(App),
-        "可售房型余量 - DetailedAvailability", (*) => MR_Optionless(App),
+        "FedEx 在住名单 - FedexInhouse", (*) => MR_Optionless(App)
+        ; "Market Segment - MarketStats", (*) => MR_MarketSegmentOptions(App),
+        ; "可售房型余量 - DetailedAvailability", (*) => MR_Optionless(App),
     )
 
     selectedMiscReport := signal(miscReports.keys()[1])
@@ -68,10 +69,10 @@ MiscReports(App) {
     }
 
     render() {
-        App.AddListBox("vmisc-list x30 y+15 w260 r8 Choose1", miscReports.keys())
+        App.AddListBox("vmisc-list x30 y+15 w260 r7 Choose1", miscReports.keys())
             .onChange((ctrl, _) => selectedMiscReport.set(ctrl.Text))
         App.AddListBox("vmisc-file-type @align[y]:misc-list x+10 w80 r5 Choose1", ["PDF", "XML", "TXT", "HTML", "XLS"])
-        App.AddButton("vmisc-report-save @align[x]:misc-file-type y+16 h25 w80 Default", "保存报表")
+        App.AddButton("vmisc-report-save @align[x]:misc-file-type y+10 h25 w80 Default", "保存报表")
             .onClick(saveReport)
         ; options
         Dynamic(App, selectedMiscReport, miscReports)
@@ -124,9 +125,9 @@ MR_PackageSpecialOptions(App, props) {
                 ; codes
                 App.AddText("xs10 yp+30 w100 h20 0x200", "Code(空格分隔)"),
                 App.AddEdit("v" . props.reportType . "-codes x+10 w145 h20 ", "{1}", selectedPreset)
-                .onBlur(handleSaveCustomPresetInput),
+                   .onBlur(handleSaveCustomPresetInput),
                 App.AddDDL("v" . props.reportType . "-presets x+5 w60 Choose1", productCodePresets.keys())
-                .onChange(handleSetPreset),
+                   .onChange(handleSetPreset),
                 ; save file name
                 App.AddText("xs10 yp+30 w100 h20 0x200", "保存文件名"),
                 App.AddEdit("v" . props.reportType . "-save-filename x+10 h20 w210"),
