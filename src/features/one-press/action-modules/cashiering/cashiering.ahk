@@ -42,6 +42,7 @@ Cashiering(App, props) {
             ; hot keys
             Hotkey("!F11", (*) => Cashiering_Action.openBilling(getFormData())),
             Hotkey("#F11", (*) => Cashiering_Action.depositEntry(getFormData())),
+            Hotkey("#!F11", (*) => Cashiering_Action.postPayment(getFormData())),
             ; hot strings
             Hotstring("::pw", (*) => Cashiering_Action.sendPassword(getFormData())),
             Hotstring("::agd", (*) => Cashiering_Action.agodaBalanceTransfer()),
