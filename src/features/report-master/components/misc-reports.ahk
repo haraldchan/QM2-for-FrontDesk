@@ -14,6 +14,12 @@ MiscReports(App) {
     )
 
     selectedMiscReport := signal(miscReports.keys()[1])
+    reportFormats := ["PDF", "XML", "TXT", "HTML", "XLS"]
+    effect(selectedMiscReport, selectDefaultFormat)
+    selectDefaultFormat(curReport) {
+        reportDescriptor := ReportMaster_Action.miscReports.find(r => curReport.includes(r.name))
+        App["misc-file-type"].Value := reportFormats.findIndex(fmt => fmt == reportDescriptor.defaultFormat)
+    }
 
     defineReportDescriptor() {
         prefix := selectedMiscReport.value.split(" - ").at(-1).toLower()
@@ -68,14 +74,19 @@ MiscReports(App) {
         }
     }
 
+    onMount() {
+
+    }
+
     render() {
         App.AddListBox("vmisc-list x30 y+15 w260 r7 Choose1", miscReports.keys())
             .onChange((ctrl, _) => selectedMiscReport.set(ctrl.Text))
-        App.AddListBox("vmisc-file-type @align[y]:misc-list x+10 w80 r5 Choose1", ["PDF", "XML", "TXT", "HTML", "XLS"])
+        App.AddListBox("vmisc-file-type @align[y]:misc-list x+10 w80 r5 Choose1", reportFormats)
         App.AddButton("vmisc-report-save @align[x]:misc-file-type y+10 h25 w80 Default", "保存报表")
             .onClick(saveReport)
         ; options
-        Dynamic(App, selectedMiscReport, miscReports)
+        Dynamic(App, selectedMiscReport, miscReports),
+        onMount()
     }
 
     return render()
