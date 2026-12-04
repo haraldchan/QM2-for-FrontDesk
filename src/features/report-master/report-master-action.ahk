@@ -184,42 +184,50 @@ class ReportMaster_Action {
         {
             name: "FO13 - Packages",
             searchStr: "pkgforecast",
-            saveFn: this.packages    
+            saveFn: this.packages,
+            defaultFormat: "PDF"
         },
         {
             name: "WSHGZ - Specials",
             searchStr: "Wshgz_special",
-            saveFn: this.specials            
+            saveFn: this.specials,
+            defaultFormat: "PDF"        
         },
         {
             name: "预抵消费券",
             searchStr: "FO01-Arrival",
-            saveFn: this.arrivingCoupons
+            saveFn: this.arrivingCoupons,
+            defaultFormat: "PDF"
         },
         {
             name: "当天夜退房间",
             searchStr: "departure_all",
-            saveFn: this.onDayLateOut
+            saveFn: this.onDayLateOut,
+            defaultFormat: "PDF"
         },
         {
             name: "昨日住房国籍数量",
             searchStr: "stat_countrybyday",
-            saveFn: this.countryByDate
+            saveFn: this.countryByDate,
+            defaultFormat: "TXT"
         },
         {
             name: "Market Segment",
             searchStr: "RS07",
-            saveFn: this.marketStats
+            saveFn: this.marketStats,
+            defaultFormat: "XML"
         },
         {
             name: "可售房型余量",
             searchStr: "detail_avail",
-            saveFn: this.detailedAvailability
+            saveFn: this.detailedAvailability,
+            defaultFormat: "XML"
         },
         {
             name: "FedEx 在住名单",
             searchStr: "grpinhousebyroom",
-            saveFn: this.fedexInhouse
+            saveFn: this.fedexInhouse,
+            defaultFormat: "TXT"
         }
     ]
 
