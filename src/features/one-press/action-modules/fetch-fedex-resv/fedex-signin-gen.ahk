@@ -25,10 +25,9 @@ class FedexSignInGen {
 
         arrivalList := arrRead.filter(flight => Integer(flight.eta.replace(":", "")) >= Integer(frTime.replace(":", "")) && Integer(flight.eta.replace(":", "")) <= Integer(toTime.replace(":", "")))
 
-        onDayList := this.readSchedule(date).values()[1] || []
-        nextDayList := this.readSchedule(FormatTime(DateAdd(date, 1, "Days"), "yyyyMMdd")).values()[1]
+        onDayList := this.readSchedule(date)
+        nextDayList := this.readSchedule(FormatTime(DateAdd(date, 1, "Days"), "yyyyMMdd"))
         scheduleList := onDayList.append(nextDayList)
-
         this.writeSignInSheet(arrivalList, scheduleList, date, frTime)
     }
 
@@ -106,7 +105,7 @@ class FedexSignInGen {
     /**
      * Finds the matching schedule
      * @param {String} date date in yyyyMMdd format
-     * @returns {Map<String, Array>} 
+     * @returns {Array} 
      */
     static readSchedule(date) {
         matchSchd := {
@@ -127,10 +126,11 @@ class FedexSignInGen {
 
         ; prioritize looking target day from the latest schedule
         if (foundDay := matchSchd.nextMonth.find(day => day.Has(date))) {
-            return foundDay
+            return foundDay ? foundDay.values()[1] : []
         }
         else {
-            return matchSchd.curMonth.find(day => day.Has(date))
+            foundDay := matchSchd.curMonth.find(day => day.Has(date))
+            return foundDay ? foundDay.values()[1] : []
         }
     }
 
