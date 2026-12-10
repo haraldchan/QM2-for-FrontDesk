@@ -228,7 +228,13 @@ class ReportMaster_Action {
             searchStr: "grpinhousebyroom",
             saveFn: this.fedexInhouse,
             defaultFormat: "TXT"
-        }
+        },
+        {
+            name: "已退房 OTA",
+            searchStr: "FO03",
+            saveFn: this.departedOTA,
+            defaultFormat: "PDF"
+        },   
     ]
 
     static reportList := {
@@ -1493,5 +1499,46 @@ class ReportMaster_Action {
         utils.waitLoading()
 
         return Format("{} FEDEX IN HOUSE", FormatTime(A_Now, "yyyy-MM-dd"))
+    }
+
+    static departedOTA() {
+        deselectCodes := ["%FEDEX", "%NRR", "%COR", "%SPR", "%TGDA"]
+
+        found := PmsImageFinder.find("opera-active-win.png")
+        if (!found) {
+            return
+        }
+        Sleep(Random(100,500))
+
+        Click(found.outX + 584, found.outY + 117)
+        utils.waitLoading()
+
+        Send("!a")
+        utils.waitLoading()
+
+        for (code in deselectCodes) {
+            Send("{Text}" code)
+            Sleep(Random(100,500))
+            Send("!h")
+            utils.waitLoading()
+            Send("!n")    
+        }
+        Sleep(Random(100,500))
+        Send("!o")
+        utils.waitLoading()
+
+        ; select checkout
+        loop 6 {
+            Send("{Tab}")
+            Sleep(Random(100,500))
+        }
+        Send("{Space}")
+
+        ; select notes
+        loop 11 {
+            Send("{Tab}")
+            Sleep(Random(100,500))
+        }
+        Send("{Space}")
     }
 }
