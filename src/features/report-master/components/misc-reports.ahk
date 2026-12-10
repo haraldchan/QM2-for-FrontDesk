@@ -8,7 +8,8 @@ MiscReports(App) {
         "预抵消费券 - ArrivingCoupons", (*) => MR_Optionless(App),
         "当天夜退房间 - OnDayLateOut", (*) => MR_Optionless(App),
         "昨日住房国籍数量 - CountryByDate", (*) => MR_Optionless(App),
-        "FedEx 在住名单 - FedexInhouse", (*) => MR_Optionless(App)
+        "FedEx 在住名单 - FedexInhouse", (*) => MR_Optionless(App),
+        "已退房 OTA - DepartedOTA", (*) => MR_Optionless(App),
         ; "Market Segment - MarketStats", (*) => MR_MarketSegmentOptions(App),
         ; "可售房型余量 - DetailedAvailability", (*) => MR_Optionless(App),
     )
