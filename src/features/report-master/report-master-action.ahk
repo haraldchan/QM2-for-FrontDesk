@@ -1527,12 +1527,17 @@ class ReportMaster_Action {
         Send("!o")
         utils.waitLoading()
 
-        ; select checkout
-        loop 6 {
+        ; deselect due out,  select checkout
+        loop 5 {
             Send("{Tab}")
             Sleep(Random(100,500))
         }
         Send("{Space}")
+        Sleep(Random(100,500))
+        Send("{Tab}")
+        Sleep(Random(100,500))
+        Send("{Space}")
+        Sleep(Random(100,500))
 
         ; select notes
         loop 11 {
